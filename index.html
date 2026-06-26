@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Math Lab | Evaluation of Triple Integration</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Plotly.js for 3D Math Visualization -->
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <!-- Math.js for parsing custom mathematical expressions -->
+<script src="https://unpkg.com/algebrite/dist/algebrite.bundle-for-browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+    
+    <!-- KaTeX for high-quality mathematical LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <!-- Custom CSS Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button class="menu-toggle" id="menu-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-frame">
+                <i class="fa-solid fa-cubes-stacked"></i>
+            </div>
+            <div>
+                <h1>Virtual Math Lab</h1>
+                <p>Evaluation of Triple Integration</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar" id="sidebar">
+            <ul class="nav-menu">
+                <li><a href="#" class="active" onclick="switchSection('aim', this)"><i class="fa-solid fa-bullseye"></i>Aim</a></li>
+                <li><a href="#" onclick="switchSection('theory', this)"><i class="fa-solid fa-book-open"></i>Theory</a></li>
+                <li><a href="#" onclick="switchSection('pretest', this)"><i class="fa-solid fa-clipboard-question"></i>Pre Test</a></li>
+                <li><a href="#" onclick="switchSection('simulation', this)"><i class="fa-solid fa-circle-play"></i>Simulation</a></li>
+                <li><a href="#" onclick="switchSection('posttest', this)"><i class="fa-solid fa-clipboard-check"></i>Post Test</a></li>
+                <li><a href="#" onclick="switchSection('contributors', this)"><i class="fa-solid fa-users"></i>Contributors</a></li>
+                <li><a href="#" onclick="switchSection('feedback', this)"><i class="fa-solid fa-comment-dots"></i>Feedback</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            
+            <!-- 1. AIM SECTION -->
+            <section id="aim" class="section active">
+                <h2><i class="fa-solid fa-bullseye"></i> Aim</h2>
+                <div class="card">
+                    <h3>Learning Objectives</h3>
+                    <p>This virtual lab aims to provide students with a comprehensive understanding of the <strong>evaluation of triple integrals</strong> over bounded three-dimensional solid regions. By the end of this experiment, you will be able to:</p>
+                    <ul>
+                        <li>Understand the geometric and physical interpretation of a triple integral.</li>
+                        <li>Learn how to formulate integration limits for Cartesian, Cylindrical, and Spherical coordinate systems.</li>
+                        <li>Choose the most appropriate coordinate system for a given solid region (e.g. rectangular box, cylinder, sphere, paraboloid, or tetrahedron) to simplify limits of integration.</li>
+                        <li>Visualize the 3D solid region of integration and understand how integrals are evaluated through sequential "slicing" and "accumulation" sweeps.</li>
+                        <li>Apply triple integration to calculate physical quantities such as volume, mass, and moments of inertia.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Experiment Overview</h3>
+                    <p>In multivariable calculus, triple integration is the extension of double integration to three dimensions. While double integration represents accumulating density over a 2D surface (finding area or mass of a lamina), triple integration accumulates density over a 3D solid (finding volume, total mass of a solid, centroids, or moments of inertia).</p>
+                    <p>This lab allows you to interactively adjust the shape parameters of various 3D solids, swap between coordinate systems to see how limits change, and sweep slicing planes along the coordinate axes to visually grasp how three-dimensional integration sweeps accumulate volume.</p>
+                </div>
+            </section>
+
+            <!-- 2. THEORY SECTION -->
+            <section id="theory" class="section">
+                <h2><i class="fa-solid fa-book-open"></i> Theory</h2>
+                <div class="card">
+                    <h3>Triple Integrals definition</h3>
+                    <p>Let \(f(x, y, z)\) be a continuous function defined on a closed, bounded solid region \(V\) in \(\mathbb{R}^3\). The triple integral of \(f\) over the region \(V\) is defined as :</p>
+                    <div class="equation">
+                        $$\iiint_V f(x, y, z) \, dV$$
+                    </div>
+                    <p>Where \(dV\) is the infinitesimal volume element. The evaluation of a triple integral is performed by setting up iterated integrals in one of three coordinate systems.</p>
+                </div>
+
+                <div class="card">
+                    <h3>1. Cartesian Coordinate System (x, y, z)</h3>
+                    <p>In Cartesian coordinates, the volume element is \(dV = dz \, dy \, dx\) (or any of the 6 permutations of the order of variables). When the region \(V\) is bounded by \(x \in [a, b]\), \(y \in [g_1(x), g_2(x)]\), and \(z \in [h_1(x,y), h_2(x,y)]\), we calculate the iterated integral as:</p>
+                    <div class="equation">
+                        $$\iiint_V f(x, y, z) \, dV = \int_{a}^{b} \int_{g_1(x)}^{g_2(x)} \int_{h_1(x,y)}^{h_2(x,y)} f(x,y,z) \, dz \, dy \, dx$$
+                    </div>
+                </div>
+
+                              <div class="card">
+                    <h3>2. Spherical Coordinate System (&rho;, &phi;, &theta;)</h3>
+                    <p>Used when the region has radial symmetry about the origin (spheres, hemispheres, or cones). The transformations are:</p>
+                    <div class="equation">
+                        $$x = \rho\sin\phi\cos\theta, \quad y = \rho\sin\phi\sin\theta, \quad z = \rho\cos\phi$$
+                    </div>
+<!-- Examples of Regions in Spherical Coordinates -->
+<div class="region-examples">
+    <h4>Common Regions in Spherical Coordinates</h4>
+
+  <img src="images/spherical_regions.png"
+     alt="Sphere Hemisphere Positive Octant"
+     class="region-image">
+    <div class="region-grid">
+
+           </div>
+</div>
+                    <p>The Jacobian determinant of transformation is \(J = \rho^2 \sin\phi\). The volume element is \(dV = \rho^2 \sin\phi \, d\rho \, d\phi \, d\theta\), and the integral is:</p>
+                    <div class="equation">
+                        $$\iiint_V f(x,y,z) \, dV = \int_{\theta_1}^{\theta_2} \int_{\phi_1}^{\phi_2} \int_{\rho_1(\phi, \theta)}^{\rho_2(\phi, \theta)} f(\rho\sin\phi\cos\theta, \dots) \cdot \rho^2 \sin\phi \, d\rho \, d\phi \, d\theta$$
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Physical Applications</h3>
+                    <table class="math-table">
+                        <thead>
+                            <tr>
+                                <th>Quantity</th>
+                                <th>Integrand \(f(x,y,z)\)</th>
+                                <th>Integral Formulation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Volume of Solid</strong></td>
+                                <td>\(1\)</td>
+                                <td>\(V = \iiint_V dV\)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Mass</strong></td>
+                                <td>Density \(\delta(x,y,z)\)</td>
+                                <td>\(M = \iiint_V \delta(x,y,z) \, dV\)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Centroid (\(\bar{z}\))</strong></td>
+                                <td>\(z \cdot \delta(x,y,z)\)</td>
+                                <td>\(\bar{z} = \frac{1}{M} \iiint_V z \cdot \delta(x,y,z) \, dV\)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Moment of Inertia (\(I_z\))</strong></td>
+                                <td>Distance squared: \(x^2 + y^2\)</td>
+                                <td>\(I_z = \iiint_V (x^2+y^2)\delta(x,y,z) \, dV\)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 3. PRE TEST SECTION -->
+            <section id="pretest" class="section">
+                <h2><i class="fa-solid fa-clipboard-question"></i> Pre Test</h2>
+                <div class="card">
+                    <p>Complete this prerequisite test to assess your understanding of coordinate system transformations, double integration, and equations of standard 3D surfaces before using the simulation.</p>
+                </div>
+                
+                <!-- Dynamic Quiz injected by app.js -->
+                <div id="pretest-questions"></div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="button" class="btn" id="submit-pretest">
+                        <i class="fas fa-paper-plane"></i> Submit Pre-Test
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="reset-pretest" style="margin-left: 10px; display: none;">
+                        <i class="fas fa-redo"></i> Reset Test
+                    </button>
+                </div>
+                <div id="pretest-result" class="result"></div>
+                <div id="pretest-summary" class="test-summary">
+                    <div class="score-display">
+                        <div class="score-number" id="pretest-score">0</div>
+                        <div class="score-total">out of 10</div>
+                        <div id="pretest-percentage" style="margin-top: 10px; font-size: 1.2rem;"></div>
+                    </div>
+                </div>
+            </section>
+
+           
+
+
+            <!-- 5. POST TEST SECTION -->
+            <section id="posttest" class="section">
+                <h2><i class="fa-solid fa-clipboard-check"></i> Post Test</h2>
+                <div class="card">
+                    <p>Take this test to evaluate the mathematical insights and coordinate bounds formulation skills you gained from working with the 3D Triple Integration Simulator.</p>
+                </div>
+                
+                <!-- Dynamic Quiz injected by app.js -->
+                <div id="posttest-questions"></div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="button" class="btn" id="submit-posttest">
+                        <i class="fas fa-paper-plane"></i> Submit Post-Test
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="reset-posttest" style="margin-left: 10px; display: none;">
+                        <i class="fas fa-redo"></i> Reset Test
+                    </button>
+                </div>
+                <div id="posttest-result" class="result"></div>
+                <div id="posttest-summary" class="test-summary">
+                    <div class="score-display">
+                        <div class="score-number" id="posttest-score">0</div>
+                        <div class="score-total">out of 10</div>
+                        <div id="posttest-percentage" style="margin-top: 10px; font-size: 1.2rem;"></div>
+                    </div>
+                </div>
+            </section>
+<!-- 4. SIMULATION SECTION -->
+<section id="simulation" class="section">
+
+<h2>
+<i class="fa-solid fa-circle-play"></i>
+Simulation
+</h2>
+<div class="sim-tabs">
+
+<button
+class="sim-tab-btn active"
+onclick="showSimTab('volume-tab',this)">
+Volume Calculator
+</button>
+
+<button
+class="sim-tab-btn"
+onclick="showSimTab('triple-tab',this)">
+Triple Integral Evaluator
+</button>
+
+</div>
+<div id="volume-tab" class="sim-content active">
+<div class="simulation-container">
+
+<div class="simulation-panel">
+
+<h3>Coordinate System</h3>
+
+<select id="coordinate-system">
+    <option value="cartesian">Cartesian</option>
+    <option value="spherical">Spherical</option>
+</select>
+
+<div id="limit-inputs"></div>
+
+<br>
+
+<button class="btn" id="generate-region">
+Generate Region
+</button>
+
+<button class="btn" id="evaluate-volume">
+Evaluate Volume
+</button>
+
+</div>
+
+<div class="graph-panel">
+
+<div class="plotly-card">
+<div id="plotly-graph"></div>
+</div>
+
+<div class="steps-card">
+<h3>Mathematical Evaluation</h3>
+<div id="solution-steps"></div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+<div id="triple-tab" class="sim-content">
+
+    <h3>Triple Integral Evaluator</h3>
+
+    <label>Function f(x,y,z)</label><br>
+    <input type="text" id="integrand" value="x+y+z">
+
+    <br><br>
+
+    <label>x lower</label><br>
+    <input type="text" id="xlower" value="0">
+
+    <br><br>
+
+    <label>x upper</label><br>
+    <input type="text" id="xupper" value="1">
+
+    <br><br>
+
+    <label>y lower</label><br>
+    <input type="text" id="ylower" value="0">
+
+    <br><br>
+
+    <label>y upper</label><br>
+    <input type="text" id="yupper" value="x">
+
+    <br><br>
+
+    <label>z lower</label><br>
+    <input type="text" id="zlower" value="0">
+
+    <br><br>
+
+    <label>z upper</label><br>
+    <input type="text" id="zupper" value="x+y">
+
+    <br><br>
+
+    <button class="btn" id="solve-triple">
+        Solve Integral
+    </button>
+
+    <br><br>
+
+    <div id="triple-solution"></div>
+
+    <div id="triple-plot"
+         style="height:500px; margin-top:20px;">
+    </div>
+
+</div>
+</div>
+</section>
+            
+            <!-- 6. CONTRIBUTORS SECTION -->
+<section id="contributors" class="section">
+    <h2><i class="fa-solid fa-users"></i> Contributors</h2>
+
+    <div class="card">
+        <div class="contributors">
+
+            <!-- Dr. Shaziya -->
+            <div class="contributor">
+                <div class="contributor-frame">
+                    <img src="images/shaziya.jpg" alt="Dr. Shaziya Shaikh">
+                </div>
+
+                <h4>Dr. Shaziya Shaikh</h4>
+                <p>Assistant Professor in AS&H PCCOE</p>
+            </div>
+
+            <!-- Krutika -->
+            <div class="contributor">
+                <div class="contributor-frame">
+                    <img src="images/krutika.jpg" alt="Krutika Ambekar">
+                </div>
+
+                <h4>Krutika Ambekar</h4>
+
+                <p>
+                    <a href="https://www.linkedin.com/in/krutika-ambekar-b048b03a1" target="_blank">
+                        LinkedIn
+                    </a>
+                    |
+                    <a href="https://www.instagram.com/krutika_ambekar6" target="_blank">
+                        Instagram
+                    </a>
+                </p>
+
+                <p>Student of PCCOE</p>
+            </div>
+
+            <!-- Aadira -->
+            <div class="contributor">
+                <div class="contributor-frame">
+                    <img src="images/aadira.jpg" alt="Aadira Chaudhary">
+                </div>
+
+                <h4>Aadira Chaudhary</h4>
+
+                <p>
+                    <a href="https://www.linkedin.com/in/aadira-chaudhary-2509063a1" target="_blank">
+                        LinkedIn
+                    </a>
+                    |
+                    <a href="https://www.instagram.com/aadir_a12?igsh=MTRkNXZuODBzOHNpdg==" target="_blank">
+                        Instagram
+                    </a>
+                </p>
+
+                <p>Student of PCCOE</p>
+            </div>
+
+            <!-- Kartik -->
+            <div class="contributor">
+                <div class="contributor-frame">
+                    <img src="images/kartik.jpg" alt="Kartik Rana">
+                </div>
+
+                <h4>Kartik Rana</h4>
+
+                <p>
+                    <a href="https://www.linkedin.com/in/kartik-rana-53bb1637b" target="_blank">
+                        LinkedIn
+                    </a>
+                    |
+                    <a href="https://www.instagram.com/kxrtikkk09?igsh=bTU4em5vYWJycnRo" target="_blank">
+                        Instagram
+                    </a>
+                </p>
+
+                <p>Student of PCCOE</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+           <!-- 7. FEEDBACK SECTION -->
+<section id="feedback" class="section">
+    <h2><i class="fa-solid fa-comment-dots"></i> Feedback</h2>
+
+    <div class="card" style="text-align:center;">
+        <p>
+            We value your feedback. Please click the link below to fill out our feedback form.
+        </p>
+
+        <p style="margin-top:20px;">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdvSFeEeI4_UbiciKFxB49H1m1iXffaFPyvwREv6OzUHmL0lA/viewform?usp=publish-editor"
+               target="_blank">
+               Click Here to Submit Feedback
+            </a>
+        </p>
+    </div>
+</section>
+</div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>&copy; 2026 Department of Mathematics. Developed under the Maths Internship Programme. All rights reserved.</p>
+</footer>
+
+<!-- App Scripts -->
+<script src="nerdamer.core.js"></script>
+<script src="Algebra.js"></script>
+<script src="Calculus.js"></script>
+<script src="Solve.js"></script>
+<script src="app.js"></script>
+<script src="simulator.js"></script>
+
+</body>
+</html>
